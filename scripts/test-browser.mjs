@@ -707,6 +707,23 @@ try {
     await expect(page.locator('#dialog')).toContainText('Spider Solitaire');
     await page.locator('#dialog-close').click();
   });
+  await check('Spider starts a new game over an old one with motion on', async () => {
+    // Every card is gathered into the stock first, so the stock's own cards slide to their places too.
+    const motion = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
+    try {
+      const live = await motion.newPage();
+      const errors = [];
+      live.on('pageerror', (error) => errors.push(error.message));
+      await live.goto(`${baseURL}/spider?deal=7&suits=1`);
+      await expect(live.locator('.spider-root .ct-card')).toHaveCount(104);
+      await live.waitForTimeout(1500);
+      await live.keyboard.press('F2');
+      await live.waitForTimeout(2000);
+      assert.deepEqual(errors, []);
+      await expect(pileCards(live, 's')).toHaveCount(50);
+      for (let i = 0; i < 10; i++) await expect(pileCards(live, `t${i}`).last()).toHaveAttribute('data-card', /\d+/);
+    } finally { await motion.close(); }
+  });
   await check('Spider win cascade plays with motion on and skips on a key press', async () => {
     const motion = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
     try {

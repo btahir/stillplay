@@ -405,7 +405,7 @@ export function createCardTable(root, options = {}) {
         entry.el.style.transform = `translate(${x}px, ${y}px)`;
         let start = first.get(entry.key);
         let delay = 0;
-        let length = duration;
+        let length = duration ?? 260; // also the stock's own cards, sliding home during a deal
         const staged = !deal && dealIndex.has(entry.key);
         if (deal && origin && pile.id !== from) {
           start = { left: origin.left, top: origin.top };
