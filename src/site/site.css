@@ -183,7 +183,7 @@ main:focus { outline: none; }
 
 /* Controls the toolbar does not cover (Minesweeper's flag mode) sit quietly under the window. */
 .stage .game-toolbar { margin-top: 16px; gap: 8px; font-size: 13px; }
-.stage .game-toolbar .flag-mode { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink-2); font-size: 13px; font-weight: 500; transition: background .15s, color .15s, border-color .15s; }
+.stage .game-toolbar .flag-mode { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink-2); font-size: 13px; font-weight: 500; transition: background .15s, color .15s, border-color .15s; }
 .stage .game-toolbar .flag-mode:hover { border-color: var(--line-strong); color: var(--ink); }
 .stage .game-toolbar .flag-mode[aria-pressed='true'] { color: var(--green); border-color: currentColor; background: var(--green-wash); }
 
@@ -500,19 +500,19 @@ main { view-transition-name: page; }
   .brand { font-size: 22px; }
   .brand svg { width: 18px; height: 18px; }
   .brand span { margin-left: -8px; }
-  .site-nav a { padding: 8px 8px; font-size: 14px; }
+  .site-nav a { padding: 12px 8px; font-size: 14px; }
   .site-nav .nav-about { display: none; }
-  .icon-button { width: 36px; height: 36px; }
+  .icon-button { width: 40px; height: 40px; }
   main { min-height: calc(100svh - 60px); }
   .hero { padding-top: 4px; padding-bottom: 40px; gap: 26px; }
   .hero-copy h1 { font-size: 48px; margin-bottom: 16px; }
   .hero-stage { min-height: 0; }
   .hero-stage::before, .hero-stage::after { display: none; }
   .switcher { align-self: stretch; }
-  .switcher-tab { flex: 1; justify-content: center; }
+  .switcher-tab { flex: 1; justify-content: center; height: 44px; }
   .stage-surface { padding: 8px 8px 24px; }
   .chrome { padding: 6px; gap: 4px; }
-  .chrome-button { padding: 0 9px; height: 38px; }
+  .chrome-button { padding: 0 12px; height: 44px; }
   .chrome-button .chrome-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .play-head { padding-top: 16px; padding-bottom: 18px; }
   .crumbs { margin-bottom: 10px; }
